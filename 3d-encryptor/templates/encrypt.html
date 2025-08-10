@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>Encrypt 3D Model</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .dropzone {
+      border: 2px dashed #666;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <a href="/">กลับหน้าแรก</a>
+  <h2>เข้ารหัสไฟล์ 3D</h2>
+  
+  <div class="dropzone" id="dz">Drag & drop ไฟล์ที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>
+  
+  <form id="encform" method="post" enctype="multipart/form-data">
+    <input type="file" name="model" id="fileinput" style="display:none" required>
+    
+    <p>Public key (วาง PEM หรืออัพโหลดไฟล์):</p>
+    <textarea name="pub_pem" placeholder="-----BEGIN PUBLIC KEY-----..."></textarea>
+    
+    <p>หรืออัพโหลดไฟล์ public key: 
+      <input type="file" name="pubfile">
+    </p>
+    
+    <button type="submit">เข้ารหัสและดาวน์โหลด .enc</button>
+  </form>
+
+<script>
+const dz = document.getElementById('dz');
+const fileinput = document.getElementById('fileinput');
+
+// คลิก dropzone เพื่อเลือกไฟล์
+dz.addEventListener('click', () => fileinput.click());
+
+// เมื่อเลือกไฟล์ผ่าน file picker
+fileinput.addEventListener('change', () => {
+  if (fileinput.files.length > 0) {
+    dz.innerText = 'ไฟล์ถูกเลือก: ' + fileinput.files[0].name;
+  }
+});
+
+// จัดการ drag & drop
+['dragenter','dragover'].forEach(evt => {
+  dz.addEventListener(evt, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dz.style.borderColor = 'green';
+  });
+});
+
+['dragleave','drop'].forEach(evt => {
+  dz.addEventListener(evt, e => {
+    e.preventDefault();
+    e.stopPropagation();
+    dz.style.borderColor = '#666';
+  });
+});
+
+dz.addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0];
+  if (f) {
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    fileinput.files = dt.files;
+    dz.innerText = 'ไฟล์ถูกเลือก: ' + f.name;
+  }
+});
+</script>
+</body>
+</html>

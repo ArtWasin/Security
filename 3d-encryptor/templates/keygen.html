@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>Key Generation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a href="/">กลับหน้าแรก</a>
+  <h2>สร้าง RSA Key Pair</h2>
+  <form method="post">
+    <label>ความยาวคีย์ (bits):
+      <select name="bits">
+        <option value="2048">2048</option>
+        <option value="3072">3072</option>
+        <option value="4096">4096</option>
+      </select>
+    </label>
+    <button type="submit">สร้าง</button>
+  </form>
+
+  {% if pub and priv %}
+    <h3>Public Key</h3>
+    <a class="btn" href="{{ url_for('download_key', which='public', fname=pub_name) }}">ดาวน์โหลด Public Key</a>
+    <pre>{{ pub }}</pre>
+
+    <h3>Private Key</h3>
+    <a class="btn" href="{{ url_for('download_key', which='private', fname=priv_name) }}">ดาวน์โหลด Private Key</a>
+    <pre>{{ priv }}</pre>
+  {% endif %}
+</body>
+</html>

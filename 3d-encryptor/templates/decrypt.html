@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>Decrypt 3D Model</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a href="/">กลับหน้าแรก</a>
+  <h2>ถอดรหัสไฟล์ .enc</h2>
+  <form method="post" enctype="multipart/form-data">
+    <p>อัพโหลดไฟล์ .enc: <input type="file" name="encfile" required></p>
+    <p>Private key (วาง PEM หรืออัพโหลดไฟล์):</p>
+    <textarea name="priv_pem" placeholder="-----BEGIN PRIVATE KEY-----..."></textarea>
+    <p>หรืออัพโหลดไฟล์ private key: <input type="file" name="privfile"></p>
+    <button type="submit">ถอดรหัสและดาวน์โหลด</button>
+  </form>
+</body>
+</html>

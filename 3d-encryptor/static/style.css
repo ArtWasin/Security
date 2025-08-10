@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+header nav a {
+  margin-right: 10px;
+  text-decoration: none;
+  color: #007bff;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+.error-list {
+  color: red;
+}
+
+textarea {
+  width: 100%;
+  height: 200px;
+}
+
+.small {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.btn {
+  background: #007bff;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #0056b3;
+}
